@@ -253,10 +253,11 @@ export default function Home() {
                 onWhatsApp={enviarWhatsApp}
                 onCambiarEstado={cambiarEstado}
                 onEliminar={eliminarCita}
-/>
-))
-)}
-
-
-);
+              />
+            ))
+          )}
+        </section>
+      </div>
+    </main>
+  );
 }
