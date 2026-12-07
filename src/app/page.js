@@ -251,3 +251,52 @@ export default function Home() {
                 className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
+{cita.cliente}
+<span
+className={text-xs px-2.5 py-0.5 rounded-full font-medium ${ cita.estado === "Confirmada" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700" }}
+>
+{cita.estado}
+
+{cita.servicio}
+{cita.fecha}
+
+
+
+{cita.hora}
+
+{cita.telefono && (
+
+
+{cita.telefono}
+
+)}
+
+<button
+onClick={() => enviarWhatsApp(cita)}
+title="Enviar confirmación por WhatsApp"
+className="p-2 text-green-600 hover:bg-green-50 rounded-lg border border-slate-200 transition-colors"
+>
+
+
+<button
+onClick={() => cambiarEstado(cita.id, cita.estado)}
+title="Cambiar estado"
+className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg border border-slate-200 transition-colors"
+>
+
+
+<button
+onClick={() => eliminarCita(cita.id)}
+title="Eliminar cita"
+className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg border border-slate-200 transition-colors"
+>
+
+
+
+
+))
+)}
+
+
+);
+}
