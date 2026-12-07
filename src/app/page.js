@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Calendar, Clock, User, Plus, Trash2, CheckCircle, Scissors, Phone, MessageCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Plus, AlertCircle, Loader2 } from "lucide-react";
+import TarjetaCita from "@/components/TarjetaCita";
 
 export default function Home() {
   const [citas, setCitas] = useState([]);
@@ -69,7 +70,7 @@ export default function Home() {
 
   const cambiarEstado = async (id, estadoActual) => {
     const nuevoEstado = estadoActual === "Pendiente" ? "Confirmada" : "Pendiente";
-    
+
     const res = await fetch("/api/citas", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -86,7 +87,7 @@ export default function Home() {
   };
 
   const eliminarCita = async (id) => {
-    const res = await fetch(`/api/citas?id=${id}`, {
+    const res = await fetch("/api/citas?id=" + id, {
       method: "DELETE",
     });
 
@@ -97,10 +98,10 @@ export default function Home() {
 
   const enviarWhatsApp = (cita) => {
     const numeroLimpio = cita.telefono ? cita.telefono.replace(/\D/g, "") : "";
-    const mensaje = `Hola ${cita.cliente}, te confirmamos tu cita para *${cita.servicio}* el día *${cita.fecha}* a las *${cita.hora}*. ¡Te esperamos en AgendaPro!`;
+    const mensaje = "Hola " + cita.cliente + ", te confirmamos tu cita para *" + cita.servicio + "* el día *" + cita.fecha + "* a las *" + cita.hora + "*. ¡Te esperamos en AgendaPro!";
     const url = numeroLimpio
-      ? `https://wa.me{numeroLimpio}?text=${encodeURIComponent(mensaje)}`
-      : `https://wa.me{encodeURIComponent(mensaje)}`;
+      ? "https://wa.me" + numeroLimpio + "?text=" + encodeURIComponent(mensaje)
+      : "https://wa.me" + encodeURIComponent(mensaje);
     window.open(url, "_blank");
   };
 
@@ -223,11 +224,11 @@ export default function Home() {
                 <button
                   key={estado}
                   onClick={() => setFiltroEstado(estado)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={
                     filtroEstado === estado
-                      ? "bg-slate-900 text-white"
-                      : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
-                  }`}
+                      ? "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-slate-900 text-white"
+                      : "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                  }
                 >
                   {estado}
                 </button>
@@ -246,54 +247,13 @@ export default function Home() {
             </div>
           ) : (
             citasFiltradas.map((cita) => (
-              <div
+              <TarjetaCita
                 key={cita.id}
-                className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-{cita.cliente}
-<span
-className={text-xs px-2.5 py-0.5 rounded-full font-medium ${ cita.estado === "Confirmada" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700" }}
->
-{cita.estado}
-
-{cita.servicio}
-{cita.fecha}
-
-
-
-{cita.hora}
-
-{cita.telefono && (
-
-
-{cita.telefono}
-
-)}
-
-<button
-onClick={() => enviarWhatsApp(cita)}
-title="Enviar confirmación por WhatsApp"
-className="p-2 text-green-600 hover:bg-green-50 rounded-lg border border-slate-200 transition-colors"
->
-
-
-<button
-onClick={() => cambiarEstado(cita.id, cita.estado)}
-title="Cambiar estado"
-className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg border border-slate-200 transition-colors"
->
-
-
-<button
-onClick={() => eliminarCita(cita.id)}
-title="Eliminar cita"
-className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg border border-slate-200 transition-colors"
->
-
-
-
-
+                cita={cita}
+                onWhatsApp={enviarWhatsApp}
+                onCambiarEstado={cambiarEstado}
+                onEliminar={eliminarCita}
+/>
 ))
 )}
 
