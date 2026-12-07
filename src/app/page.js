@@ -64,8 +64,8 @@ export default function Home() {
     const numeroLimpio = cita.telefono ? cita.telefono.replace(/\D/g, "") : "";
     const mensaje = "Hola " + cita.cliente + ", te confirmamos tu cita para *" + cita.servicio + "* el día *" + cita.fecha + "* a las *" + cita.hora + "*. ¡Te esperamos en AgendaPro!";
     const url = numeroLimpio
-      ? "https://wa.me" + numeroLimpio + "?text=" + encodeURIComponent(mensaje)
-      : "https://wa.me" + encodeURIComponent(mensaje);
+  ? "https://wa.me/57" + numeroLimpio + "?text=" + encodeURIComponent(mensaje)
+  : "https://wa.me/?text=" + encodeURIComponent(mensaje);
     window.open(url, "_blank");
   };
 
