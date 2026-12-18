@@ -56,6 +56,4 @@ Desarrollador de Software en formación.
 
 Popayán, Cauca, Colombia.
 
-[GitHub](https://github.com/josx-z11)
-
 Correo: [josx.z11@icloud.com](mailto:josx.z11@icloud.com)
